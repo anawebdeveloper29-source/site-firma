@@ -1,0 +1,685 @@
+
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="GRUPMETAL - Hale metalice și structuri din țeavă sau profile la preț de producător. Execuție la comandă." />
+<title>GRUPMETAL – Hale Metalice la Preț de Producător</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Chivo:wght@400;600;700;800;900&family=IBM+Plex+Sans:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { font-family: 'IBM Plex Sans', sans-serif; background: #0A0B0E; color: #F8FAFC; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+h1, h2, h3, h4 { font-family: 'Chivo', sans-serif; letter-spacing: -0.02em; }
+.mono { font-family: 'IBM Plex Mono', monospace; }
+a { text-decoration: none; color: inherit; }
+button { font-family: inherit; cursor: pointer; border: none; background: none; color: inherit; }
+img { display: block; max-width: 100%; }
+::selection { background: #3B82F6; color: #fff; }
+::-webkit-scrollbar { width: 10px; }
+::-webkit-scrollbar-track { background: #0A0B0E; }
+::-webkit-scrollbar-thumb { background: #272A35; }
+::-webkit-scrollbar-thumb:hover { background: #3B82F6; }
+.container { max-width: 1280px; margin: 0 auto; padding: 0 24px; }
+
+.nav { position: fixed; top: 0; left: 0; right: 0; z-index: 50; transition: all 0.3s ease; border-bottom: 1px solid transparent; }
+.nav.scrolled { background: rgba(10, 11, 14, 0.95); backdrop-filter: blur(12px); border-bottom: 1px solid #272A35; }
+.nav-inner { display: flex; align-items: center; justify-content: space-between; padding: 16px 24px; max-width: 1280px; margin: 0 auto; }
+.logo { display: flex; align-items: center; gap: 10px; }
+.logo-box { width: 44px; height: 44px; background: #fff; border: 1px solid #3B82F6; display: flex; align-items: center; justify-content: center; overflow: hidden; padding: 3px; }
+.logo-box img { width: 900%; height: 190%; object-fit: contain; }
+.logo-text { font-family: 'Chivo'; font-weight: 900; font-size: 18px; letter-spacing: -0.04em; }
+.logo-sub { font-family: 'IBM Plex Mono'; font-size: 10px; color: #64748B; text-transform: uppercase; letter-spacing: 0.2em; }
+.nav-links { display: flex; gap: 4px; }
+.nav-links a { padding: 8px 16px; font-size: 14px; font-weight: 500; color: #CBD5E1; transition: all 0.2s; }
+.nav-links a:hover { color: #fff; background: rgba(255,255,255,0.05); }
+.btn-primary { display: inline-flex; align-items: center; gap: 10px; background: #2563EB; color: #fff; font-weight: 700; padding: 12px 20px; border: 1px solid #3B82F6; transition: all 0.2s; font-size: 14px; }
+.btn-primary:hover { background: #3B82F6; border-color: #60A5FA; }
+.btn-secondary { display: inline-flex; align-items: center; gap: 10px; background: transparent; color: #fff; font-weight: 700; padding: 16px 32px; border: 1px solid #475569; transition: all 0.2s; }
+.btn-secondary:hover { background: #1e293b; border-color: #94A3B8; }
+.hamburger { display: none; padding: 8px; border: 1px solid #272A35; color: #fff; }
+.hamburger:hover { border-color: #3B82F6; }
+.mobile-menu { display: none; background: #0A0B0E; border-top: 1px solid #272A35; padding: 16px 24px; }
+.mobile-menu.open { display: block; }
+.mobile-menu a { display: block; padding: 12px 0; color: #CBD5E1; border-bottom: 1px solid #272A35; font-size: 14px; }
+.mobile-menu .btn-primary { margin-top: 12px; justify-content: center; width: 100%; }
+@media (max-width: 1024px) { .nav-links { display: none; } .hamburger { display: inline-flex; } }
+@media (max-width: 640px) { .nav .btn-primary { display: none; } }
+
+.hero { position: relative; min-height: 100vh; display: flex; align-items: center; overflow: hidden; padding: 128px 0 80px; }
+.hero-bg { position: absolute; inset: 0; background-image: url('https://images.unsplash.com/photo-1758789667762-56175fe4601c?auto=format&fit=crop&w=1920&q=80'); background-size: cover; background-position: center; }
+.hero-overlay-1 { position: absolute; inset: 0; background: linear-gradient(to right, #0A0B0E, rgba(10,11,14,0.9), rgba(10,11,14,0.4)); }
+.hero-overlay-2 { position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(10,11,14,0.8), transparent, #0A0B0E); }
+.hero-grid { position: absolute; inset: 0; opacity: 0.05; background-image: linear-gradient(#3B82F6 1px, transparent 1px), linear-gradient(90deg, #3B82F6 1px, transparent 1px); background-size: 80px 80px; }
+.hero-content { position: relative; z-index: 2; width: 100%; }
+.hero-grid-layout { display: grid; grid-template-columns: repeat(12, 1fr); gap: 32px; align-items: center; }
+.hero-left { grid-column: span 8; }
+.eyebrow { display: flex; align-items: center; gap: 12px; margin-bottom: 32px; }
+.dot-pulse { width: 8px; height: 8px; background: #3B82F6; animation: pulse 2s infinite; }
+@keyframes pulse { 0%,100% { opacity: 0.4; transform: scale(0.95); } 50% { opacity: 1; transform: scale(1.1); } }
+.eyebrow-text { font-family: 'IBM Plex Mono'; font-size: 12px; font-weight: 700; color: #3B82F6; text-transform: uppercase; letter-spacing: 0.3em; }
+.hero h1 { font-size: clamp(40px, 7vw, 96px); font-weight: 900; line-height: 0.95; margin-bottom: 24px; letter-spacing: -0.04em; }
+.accent { color: #3B82F6; }
+.hero p { font-size: 20px; color: #94A3B8; line-height: 1.6; max-width: 640px; margin-bottom: 40px; }
+.hero-buttons { display: flex; flex-wrap: wrap; gap: 16px; margin-bottom: 56px; }
+.cta-phone { display: flex; align-items: center; gap: 12px; background: #2563EB; padding: 20px 32px; border: 1px solid #3B82F6; color: #fff; transition: all 0.2s; }
+.cta-phone:hover { background: #3B82F6; border-color: #60A5FA; }
+.cta-phone .label { font-family: 'IBM Plex Mono'; font-size: 10px; text-transform: uppercase; letter-spacing: 0.2em; color: #BFDBFE; display: block; }
+.cta-phone .number { font-family: 'IBM Plex Mono'; font-size: 18px; font-weight: 700; }
+.hero-stats { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid #272A35; padding-top: 32px; }
+.stat { display: flex; align-items: center; gap: 12px; padding-left: 24px; border-left: 1px solid #272A35; }
+.stat:first-child { padding-left: 0; border-left: 0; }
+.stat i { font-size: 20px; color: #3B82F6; }
+.stat-label { font-family: 'IBM Plex Mono'; font-size: 10px; color: #64748B; text-transform: uppercase; letter-spacing: 0.2em; }
+.stat-value { font-weight: 700; font-size: 16px; }
+.hero-spec { grid-column: span 4; background: rgba(18, 20, 26, 0.8); backdrop-filter: blur(12px); border: 1px solid #272A35; padding: 32px; position: relative; }
+.spec-badge { position: absolute; top: -12px; left: 32px; background: #2563EB; color: #fff; font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.2em; padding: 4px 12px; border: 1px solid #3B82F6; }
+.spec-row { display: flex; justify-content: space-between; padding: 12px 0; border-bottom: 1px dashed #272A35; }
+.spec-row:last-child { border-bottom: 0; }
+.spec-key { font-family: 'IBM Plex Mono'; font-size: 12px; color: #64748B; text-transform: uppercase; letter-spacing: 0.1em; }
+.spec-val { font-weight: 600; }
+@media (max-width: 1024px) { .hero-left { grid-column: span 12; } .hero-spec { display: none; } }
+@media (max-width: 640px) { .hero-stats { grid-template-columns: 1fr; gap: 16px; } .stat { padding-left: 0; border-left: 0; } }
+
+.section { padding: 96px 0; border-top: 1px solid #272A35; }
+.section-bg-2 { background: #12141A; }
+.section-eyebrow { display: flex; align-items: center; gap: 12px; margin-bottom: 24px; }
+.section-eyebrow .line { width: 40px; height: 1px; background: #3B82F6; }
+.section h2 { font-size: clamp(32px, 5vw, 64px); font-weight: 900; line-height: 1.05; letter-spacing: -0.04em; margin-bottom: 16px; }
+.section-intro { font-size: 18px; color: #94A3B8; line-height: 1.7; }
+.section-header-split { display: grid; grid-template-columns: repeat(12, 1fr); gap: 32px; margin-bottom: 64px; }
+.section-header-split > div:first-child { grid-column: span 7; }
+.section-header-split > div:last-child { grid-column: span 5; display: flex; align-items: flex-end; }
+@media (max-width: 768px) { .section-header-split > div { grid-column: span 12 !important; } }
+
+.about-grid { display: grid; grid-template-columns: 5fr 7fr; gap: 64px; align-items: start; }
+.about-image-wrap { position: relative; }
+.about-image-wrap::before, .about-image-wrap::after { content: ''; position: absolute; width: 96px; height: 96px; border: 2px solid #3B82F6; }
+.about-image-wrap::before { top: -24px; left: -24px; border-right: 0; border-bottom: 0; }
+.about-image-wrap::after { bottom: -24px; right: -24px; border-left: 0; border-top: 0; }
+.about-image { width: 100%; height: 500px; object-fit: cover; filter: grayscale(1); transition: filter 0.7s; }
+.about-image:hover { filter: grayscale(0); }
+.about-image-badge { position: absolute; bottom: 16px; left: 16px; background: rgba(10,11,14,0.9); backdrop-filter: blur(8px); border: 1px solid #272A35; padding: 12px 16px; }
+.about-image-badge .mono { font-size: 10px; color: #3B82F6; text-transform: uppercase; letter-spacing: 0.2em; }
+.about-image-badge .title { font-weight: 700; font-size: 14px; margin-top: 4px; }
+.about-right p { color: #94A3B8; line-height: 1.7; margin-bottom: 16px; font-size: 16px; }
+.about-right p strong { color: #fff; }
+.about-right .lead { font-size: 18px; color: #CBD5E1; }
+.pillars { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid #272A35; margin-top: 32px; }
+.pillar { padding: 32px 24px 32px 0; }
+.pillar:not(:first-child) { padding-left: 24px; border-left: 1px solid #272A35; }
+.pillar i { font-size: 24px; color: #3B82F6; margin-bottom: 16px; display: block; }
+.pillar h3 { font-size: 18px; font-weight: 700; margin-bottom: 8px; }
+.pillar p { font-size: 14px; color: #64748B; line-height: 1.6; }
+.tags { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 40px; }
+.tag { display: flex; align-items: center; gap: 8px; padding: 8px 16px; border: 1px solid #272A35; background: #12141A; font-size: 14px; color: #CBD5E1; }
+.tag i { color: #3B82F6; }
+@media (max-width: 1024px) { .about-grid { grid-template-columns: 1fr; gap: 80px; } .pillars { grid-template-columns: 1fr; } .pillar { border-left: 0 !important; border-bottom: 1px solid #272A35; padding: 24px 0 !important; } }
+
+.services-grid { display: grid; grid-template-columns: repeat(3, 1fr); border: 1px solid #272A35; }
+.service-card { background: #12141A; padding: 40px; position: relative; overflow: hidden; transition: background 0.3s; border-right: 1px solid #272A35; }
+.service-card:last-child { border-right: 0; }
+.service-card:hover { background: #1C1F28; }
+.service-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px; background: #3B82F6; transform: scaleX(0); transform-origin: left; transition: transform 0.5s; }
+.service-card:hover::before { transform: scaleX(1); }
+.service-number { font-family: 'IBM Plex Mono'; font-size: 56px; font-weight: 900; color: #272A35; line-height: 1; margin-bottom: 24px; }
+.service-card:hover .service-number { color: rgba(59,130,246,0.3); }
+.service-card h3 { font-size: 28px; margin-bottom: 16px; }
+.service-card .desc { color: #94A3B8; line-height: 1.7; margin-bottom: 24px; font-size: 15px; }
+.service-card ul { list-style: none; margin-bottom: 32px; }
+.service-card li { display: flex; gap: 12px; font-size: 14px; color: #CBD5E1; margin-bottom: 12px; }
+.service-card li i { color: #3B82F6; font-size: 12px; margin-top: 4px; }
+.service-cta { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 700; border-bottom: 1px solid #3B82F6; padding-bottom: 4px; color: #fff; }
+.service-cta:hover { color: #3B82F6; }
+@media (max-width: 1024px) { .services-grid { grid-template-columns: 1fr; } .service-card { border-right: 0; border-bottom: 1px solid #272A35; } .service-card:last-child { border-bottom: 0; } }
+
+.apps-table-wrap { border: 1px solid #272A35; background: #12141A; overflow: hidden; }
+.apps-table-header { display: grid; grid-template-columns: 90px 1fr 2fr 40px; gap: 16px; padding: 20px 28px; background: #0A0B0E; border-bottom: 1px solid #272A35; align-items: center; }
+.apps-table-header span { font-family: 'IBM Plex Mono'; font-size: 10px; font-weight: 700; color: #3B82F6; text-transform: uppercase; letter-spacing: 0.3em; }
+.apps-row { display: grid; grid-template-columns: 90px 1fr 2fr 40px; gap: 16px; padding: 24px 28px; border-bottom: 1px solid #272A35; align-items: center; transition: background 0.25s ease; position: relative; }
+.apps-row:last-child { border-bottom: 0; }
+.apps-row::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 3px; background: #3B82F6; transform: scaleY(0); transform-origin: top; transition: transform 0.35s ease; }
+.apps-row:hover { background: #1C1F28; }
+.apps-row:hover::before { transform: scaleY(1); }
+.apps-icon-cell { display: flex; align-items: center; gap: 14px; }
+.apps-num { font-family: 'IBM Plex Mono'; font-size: 11px; font-weight: 700; color: #475569; letter-spacing: 0.25em; }
+.apps-icon { width: 48px; height: 48px; border: 1px solid #272A35; background: #0A0B0E; display: flex; align-items: center; justify-content: center; transition: all 0.3s ease; flex-shrink: 0; }
+.apps-icon i { color: #3B82F6; font-size: 18px; transition: transform 0.3s ease; }
+.apps-row:hover .apps-icon { border-color: #3B82F6; background: rgba(59,130,246,0.08); }
+.apps-row:hover .apps-icon i { transform: scale(1.15); }
+.apps-title { font-family: 'Chivo'; font-size: 18px; font-weight: 700; color: #F8FAFC; letter-spacing: -0.01em; }
+.apps-desc { font-size: 14px; color: #94A3B8; line-height: 1.6; }
+.apps-arrow { display: flex; justify-content: flex-end; }
+.apps-arrow i { color: #475569; font-size: 14px; transition: all 0.3s ease; }
+.apps-row:hover .apps-arrow i { color: #3B82F6; transform: translateX(4px); }
+@media (max-width: 900px) {
+  .apps-table-header { display: none; }
+  .apps-row { grid-template-columns: 1fr; gap: 12px; padding: 20px; }
+  .apps-icon-cell { order: 1; }
+  .apps-title { order: 2; font-size: 20px; }
+  .apps-desc { order: 3; }
+  .apps-arrow { display: none; }
+}
+
+.gallery-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2px; background: #272A35; border: 1px solid #272A35; }
+.gallery-item { position: relative; aspect-ratio: 1/1; overflow: hidden; cursor: pointer; background: #0A0B0E; }
+.gallery-item img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s ease, filter 0.6s ease; filter: grayscale(0.2); }
+.gallery-item:hover img { transform: scale(1.08); filter: grayscale(0); }
+.gallery-item::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to top, rgba(10,11,14,0.6), transparent 60%); opacity: 0; transition: opacity 0.3s; }
+.gallery-item:hover::after { opacity: 1; }
+.gallery-item .gallery-num { position: absolute; top: 12px; left: 12px; font-family: 'IBM Plex Mono'; font-size: 10px; font-weight: 700; color: #fff; background: rgba(37,99,235,0.85); padding: 4px 8px; letter-spacing: 0.2em; opacity: 0; transform: translateY(-4px); transition: all 0.3s; z-index: 2; }
+.gallery-item:hover .gallery-num { opacity: 1; transform: translateY(0); }
+.gallery-item .gallery-zoom { position: absolute; bottom: 12px; right: 12px; width: 36px; height: 36px; background: rgba(37,99,235,0.9); border: 1px solid #3B82F6; display: flex; align-items: center; justify-content: center; color: #fff; opacity: 0; transform: scale(0.8); transition: all 0.3s; z-index: 2; }
+.gallery-item:hover .gallery-zoom { opacity: 1; transform: scale(1); }
+.gallery-item.gallery-large { grid-column: span 2; grid-row: span 2; aspect-ratio: 1/1; }
+@media (max-width: 1024px) { .gallery-grid { grid-template-columns: repeat(3, 1fr); } .gallery-item.gallery-large { grid-column: span 2; grid-row: span 2; } }
+@media (max-width: 640px) { .gallery-grid { grid-template-columns: repeat(2, 1fr); } .gallery-item.gallery-large { grid-column: span 2; grid-row: span 1; aspect-ratio: 16/10; } }
+
+.lightbox { position: fixed; inset: 0; z-index: 200; background: rgba(10,11,14,0.97); backdrop-filter: blur(8px); display: none; align-items: center; justify-content: center; padding: 40px; }
+.lightbox.open { display: flex; }
+.lightbox img { max-width: 90vw; max-height: 85vh; object-fit: contain; border: 1px solid #272A35; }
+.lightbox-close, .lightbox-prev, .lightbox-next { position: absolute; background: #12141A; border: 1px solid #272A35; width: 48px; height: 48px; color: #fff; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: all 0.2s; }
+.lightbox-close:hover, .lightbox-prev:hover, .lightbox-next:hover { background: #2563EB; border-color: #3B82F6; }
+.lightbox-close { top: 24px; right: 24px; }
+.lightbox-prev { left: 24px; top: 50%; transform: translateY(-50%); }
+.lightbox-next { right: 24px; top: 50%; transform: translateY(-50%); }
+.lightbox-counter { position: absolute; bottom: 24px; left: 50%; transform: translateX(-50%); font-family: 'IBM Plex Mono'; font-size: 12px; color: #94A3B8; background: #12141A; border: 1px solid #272A35; padding: 8px 16px; letter-spacing: 0.2em; }
+
+.dim-grid { display: grid; grid-template-columns: repeat(3, 1fr); border: 1px solid #272A35; background: #0A0B0E; }
+.dim-card { padding: 32px; border-right: 1px solid #272A35; border-bottom: 1px solid #272A35; transition: background 0.3s; position: relative; }
+.dim-card:nth-child(3n) { border-right: 0; }
+.dim-card:nth-last-child(-n+3) { border-bottom: 0; }
+.dim-card:hover { background: #12141A; }
+.dim-top { display: flex; justify-content: space-between; margin-bottom: 20px; }
+.dim-label { font-family: 'IBM Plex Mono'; font-size: 10px; font-weight: 700; color: #475569; letter-spacing: 0.3em; transition: color 0.3s; }
+.dim-card:hover .dim-label { color: #3B82F6; }
+.dim-card i { color: #475569; font-size: 14px; transition: color 0.3s; }
+.dim-card:hover i { color: #3B82F6; }
+.dim-size { font-family: 'IBM Plex Mono'; font-size: 40px; font-weight: 900; letter-spacing: -0.04em; }
+.dim-unit { color: #64748B; font-size: 14px; }
+.dim-meta { display: flex; gap: 16px; font-size: 14px; color: #64748B; margin-top: 8px; }
+.dim-meta span strong { color: #CBD5E1; font-family: 'IBM Plex Mono'; font-weight: 500; }
+.dim-line { height: 1px; width: 0; background: #3B82F6; margin-top: 16px; transition: width 0.5s; }
+.dim-card:hover .dim-line { width: 100%; }
+.custom-block { margin-top: 32px; background: #0A0B0E; border: 1px solid #272A35; padding: 48px; position: relative; overflow: hidden; }
+.custom-block::before { content: ''; position: absolute; top: 0; right: 0; width: 300px; height: 300px; background: rgba(37,99,235,0.05); filter: blur(60px); }
+.custom-inner { display: grid; grid-template-columns: 7fr 5fr; gap: 32px; align-items: center; position: relative; }
+.custom-badge { display: inline-flex; align-items: center; gap: 8px; background: rgba(37,99,235,0.1); border: 1px solid rgba(59,130,246,0.3); padding: 4px 12px; margin-bottom: 16px; }
+.custom-badge .mono { font-size: 10px; color: #60A5FA; font-weight: 700; text-transform: uppercase; letter-spacing: 0.2em; }
+.custom-badge .dot-pulse { width: 6px; height: 6px; }
+.custom-block h3 { font-size: clamp(24px, 3vw, 36px); margin-bottom: 16px; }
+.custom-block p { color: #94A3B8; line-height: 1.7; }
+.custom-block p strong { color: #fff; }
+.custom-ctas { display: flex; flex-direction: column; gap: 12px; }
+@media (max-width: 768px) { .dim-grid { grid-template-columns: repeat(2, 1fr); } .dim-card:nth-child(3n) { border-right: 1px solid #272A35; } .dim-card:nth-child(2n) { border-right: 0; } .custom-inner { grid-template-columns: 1fr; } }
+
+.contact-grid { display: grid; grid-template-columns: 5fr 7fr; border: 1px solid #272A35; }
+.contact-info { background: #12141A; padding: 40px; border-right: 1px solid #272A35; }
+.big-phone-cta { display: block; background: #2563EB; color: #fff; padding: 24px; border: 1px solid #3B82F6; margin-bottom: 32px; transition: all 0.2s; }
+.big-phone-cta:hover { background: #3B82F6; }
+.big-phone-cta .label { font-family: 'IBM Plex Mono'; font-size: 10px; font-weight: 700; color: #BFDBFE; text-transform: uppercase; letter-spacing: 0.2em; margin-bottom: 8px; }
+.big-phone-cta .row { display: flex; justify-content: space-between; align-items: center; }
+.big-phone-cta .number { font-family: 'IBM Plex Mono'; font-size: clamp(22px, 3vw, 30px); font-weight: 900; }
+.info-item { display: flex; gap: 16px; padding: 12px 0; }
+.info-icon-box { width: 40px; height: 40px; border: 1px solid #272A35; background: #0A0B0E; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.info-icon-box i { color: #3B82F6; }
+.info-label { font-family: 'IBM Plex Mono'; font-size: 10px; color: #64748B; text-transform: uppercase; letter-spacing: 0.2em; margin-bottom: 4px; }
+.info-value { font-weight: 500; }
+.why-block { margin-top: 40px; padding-top: 32px; border-top: 1px solid #272A35; }
+.why-block .mono { font-size: 10px; color: #64748B; font-weight: 700; text-transform: uppercase; letter-spacing: 0.2em; margin-bottom: 12px; }
+.why-block li { list-style: none; font-size: 14px; color: #CBD5E1; padding: 4px 0; }
+.contact-form { background: #0A0B0E; padding: 40px; }
+.form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.form-field.full { grid-column: span 2; }
+.form-field label { display: block; font-family: 'IBM Plex Mono'; font-size: 10px; font-weight: 700; color: #64748B; text-transform: uppercase; letter-spacing: 0.2em; margin-bottom: 8px; }
+.form-field label .req { color: #3B82F6; }
+.form-field input, .form-field textarea { width: 100%; background: #12141A; border: 1px solid #272A35; padding: 12px 16px; color: #fff; font-family: inherit; font-size: 14px; transition: all 0.2s; outline: none; }
+.form-field input::placeholder, .form-field textarea::placeholder { color: #475569; }
+.form-field input:focus, .form-field textarea:focus { border-color: #3B82F6; box-shadow: 0 0 0 1px #3B82F6; }
+.form-field textarea { resize: vertical; min-height: 120px; }
+.form-footer { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-top: 24px; flex-wrap: wrap; }
+.form-note { font-size: 12px; color: #64748B; line-height: 1.6; max-width: 400px; }
+.submit-btn { display: inline-flex; align-items: center; gap: 12px; background: #2563EB; color: #fff; font-weight: 700; padding: 16px 32px; border: 1px solid #3B82F6; transition: all 0.2s; }
+.submit-btn:hover { background: #3B82F6; }
+.submit-btn:disabled { opacity: 0.6; cursor: not-allowed; }
+@media (max-width: 768px) { .contact-grid { grid-template-columns: 1fr; } .contact-info { border-right: 0; border-bottom: 1px solid #272A35; } .form-grid { grid-template-columns: 1fr; } .form-field.full { grid-column: span 1; } }
+
+.footer { background: #12141A; border-top: 1px solid #272A35; padding-top: 64px; padding-bottom: 32px; }
+.footer-grid { display: grid; grid-template-columns: 5fr 3fr 4fr; gap: 40px; padding-bottom: 48px; border-bottom: 1px solid #272A35; }
+.footer-brand p { color: #94A3B8; line-height: 1.7; margin: 16px 0 24px; max-width: 400px; }
+.footer h4 { font-family: 'IBM Plex Mono'; font-size: 10px; font-weight: 700; color: #3B82F6; text-transform: uppercase; letter-spacing: 0.3em; margin-bottom: 20px; }
+.footer ul { list-style: none; }
+.footer li { margin-bottom: 12px; }
+.footer li a { font-size: 14px; color: #94A3B8; transition: color 0.2s; display: flex; gap: 12px; align-items: flex-start; }
+.footer li a:hover { color: #fff; }
+.footer li a i { color: #3B82F6; margin-top: 3px; }
+.footer-bottom { padding-top: 32px; display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; font-family: 'IBM Plex Mono'; font-size: 12px; color: #64748B; }
+.footer-bottom .right { text-transform: uppercase; letter-spacing: 0.2em; color: #475569; }
+@media (max-width: 768px) { .footer-grid { grid-template-columns: 1fr; } }
+
+.toast { position: fixed; top: 24px; right: 24px; z-index: 100; padding: 16px 24px; background: #12141A; border: 1px solid #272A35; color: #fff; font-size: 14px; display: flex; align-items: center; gap: 12px; transform: translateX(400px); transition: transform 0.3s; }
+.toast.show { transform: translateX(0); }
+.toast.success { border-left: 3px solid #22c55e; }
+.toast.error { border-left: 3px solid #ef4444; }
+.fade-up { animation: fadeUp 0.8s ease-out both; }
+@keyframes fadeUp { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
+</style>
+</head>
+
+<body>
+
+<header class="nav" id="nav">
+  <div class="nav-inner">
+    <a href="#acasa" class="logo">
+      <div class="logo-box"><img src="https://customer-assets.emergentagent.com/job_0d3d2ccf-2707-4adf-ac4f-3daeb8fe164b/artifacts/axm7qu4q_IMG_7104.jpg" alt="GRUPMETAL logo" /></div>
+      <div>
+        <div class="logo-text">GRUPMETAL</div>
+        <div class="logo-sub">Construcții Metalice</div>
+      </div>
+    </a>
+    <nav class="nav-links">
+      <a href="#acasa">Acasă</a>
+      <a href="#despre">Despre noi</a>
+      <a href="#servicii">Servicii</a>
+      <a href="#aplicatii">Aplicații</a>
+      <a href="#galerie">Galerie</a>
+      <a href="#dimensiuni">Dimensiuni</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div style="display: flex; gap: 12px; align-items: center;">
+      <a href="tel:+40727483610" class="btn-primary"><i class="fa-solid fa-phone"></i><span class="mono">0727 483 610</span></a>
+      <button class="hamburger" id="hamburger" aria-label="Meniu"><i class="fa-solid fa-bars"></i></button>
+    </div>
+  </div>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#acasa">Acasă</a>
+    <a href="#despre">Despre noi</a>
+    <a href="#servicii">Servicii</a>
+    <a href="#aplicatii">Aplicații</a>
+    <a href="#galerie">Galerie</a>
+    <a href="#dimensiuni">Dimensiuni</a>
+    <a href="#contact">Contact</a>
+    <a href="tel:+40727483610" class="btn-primary"><i class="fa-solid fa-phone"></i> 0727 483 610</a>
+  </div>
+</header>
+
+<section id="acasa" class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-overlay-1"></div>
+  <div class="hero-overlay-2"></div>
+  <div class="hero-grid"></div>
+  <div class="container hero-content">
+    <div class="hero-grid-layout">
+      <div class="hero-left fade-up">
+        <div class="eyebrow"><div class="dot-pulse"></div><span class="eyebrow-text">Producător • Experiență • Calitate</span></div>
+        <h1>Hale Metalice<br>la <span class="accent">Preț de Producător</span></h1>
+        <p>GRUPMETAL produce și montează hale metalice și structuri durabile din țeavă sau profile — executate la comandă, în orice dimensiune, pentru orice utilizare.</p>
+        <div class="hero-buttons">
+          <a href="tel:+40727483610" class="cta-phone"><i class="fa-solid fa-phone"></i><span><span class="label">Sună acum</span><span class="number">0727 483 610</span></span></a>
+          <a href="#contact" class="btn-secondary">Solicită Ofertă <i class="fa-solid fa-arrow-down"></i></a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat"><i class="fa-solid fa-shield-halved"></i><div><div class="stat-label">Garanție</div><div class="stat-value">Calitate</div></div></div>
+          <div class="stat"><i class="fa-solid fa-award"></i><div><div class="stat-label">Experiență</div><div class="stat-value">Pro</div></div></div>
+          <div class="stat"><i class="fa-solid fa-wrench"></i><div><div class="stat-label">Execuție</div><div class="stat-value">La comandă</div></div></div>
+        </div>
+      </div>
+      <div class="hero-spec fade-up">
+        <div class="spec-badge">Specificații Standard</div>
+        <div style="margin-top: 16px;">
+          <div class="spec-row"><span class="spec-key">Material</span><span class="spec-val">Țeavă / Profile</span></div>
+          <div class="spec-row"><span class="spec-key">Deschideri</span><span class="spec-val">Până la 15 m</span></div>
+          <div class="spec-row"><span class="spec-key">Înălțimi</span><span class="spec-val">4,5 – 5 m</span></div>
+          <div class="spec-row"><span class="spec-key">Livrare</span><span class="spec-val">Toată țara</span></div>
+          <div class="spec-row"><span class="spec-key">Montaj</span><span class="spec-val">Echipă proprie</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="despre" class="section">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-image-wrap">
+        <img class="about-image" src="https://images.pexels.com/photos/31197870/pexels-photo-31197870.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940" alt="Structură metalică GRUPMETAL" />
+        <div class="about-image-badge"><div class="mono">GRUPMETAL • Fabrică proprie</div><div class="title">Producție integrată</div></div>
+      </div>
+      <div class="about-right">
+        <div class="section-eyebrow"><div class="line"></div><span class="eyebrow-text">Despre Noi</span></div>
+        <h2>Construim <span class="accent">oțel</span><br>care durează.</h2>
+        <p class="lead" style="margin-top: 32px;"><strong>GRUPMETAL</strong> este o companie românească specializată în producția și montajul de <strong>hale metalice</strong> și <strong>structuri metalice</strong> executate din țeavă sau profile. Ne diferențiem prin seriozitate, experiență și un angajament constant față de calitate.</p>
+        <p>Oferim soluții complete, de la proiectare și fabricație până la livrare și montaj pe teren — direct de la producător, la prețuri corecte, fără compromisuri de calitate.</p>
+        <div class="pillars">
+          <div class="pillar"><i class="fa-solid fa-industry"></i><h3>Producător direct</h3><p>Fabricație proprie — fără intermediari. Prețuri corecte, de producător.</p></div>
+          <div class="pillar"><i class="fa-solid fa-handshake"></i><h3>Seriozitate</h3><p>Termene respectate, contracte clare și comunicare transparentă.</p></div>
+          <div class="pillar"><i class="fa-solid fa-ruler-combined"></i><h3>Execuție la comandă</h3><p>Orice dimensiune, orice destinație. Soluții proiectate pentru tine.</p></div>
+        </div>
+        <div class="tags">
+          <div class="tag"><i class="fa-solid fa-circle-check"></i>Calitate certificată</div>
+          <div class="tag"><i class="fa-solid fa-circle-check"></i>Prețuri transparente</div>
+          <div class="tag"><i class="fa-solid fa-circle-check"></i>Montaj rapid</div>
+          <div class="tag"><i class="fa-solid fa-circle-check"></i>Garanție oferită</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="servicii" class="section">
+  <div class="container">
+    <div class="section-header-split">
+      <div><div class="section-eyebrow"><div class="line"></div><span class="eyebrow-text">Servicii & Produse</span></div><h2>Ce construim<br>pentru tine.</h2></div>
+      <div><p class="section-intro">Producem hale și structuri metalice complete, din țeavă sau profile, adaptate exact cerințelor tale — indiferent de dimensiune sau destinație.</p></div>
+    </div>
+    <div class="services-grid">
+      <div class="service-card">
+        <div class="service-number"></div>
+        <h3>Hale Metalice</h3>
+        <p class="desc">Hale complete la cheie, executate din țeavă sau profile metalice, pentru utilizări industriale, agricole și comerciale.</p>
+        <ul><li><i class="fa-solid fa-check"></i>Deschideri mari, fără stâlpi intermediari</li><li><i class="fa-solid fa-check"></i>Izolație termică și învelitori pe alegere</li><li><i class="fa-solid fa-check"></i>Livrare și montaj în toată țara</li></ul>
+        <a href="#contact" class="service-cta">Cere detalii <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+      </div>
+      <div class="service-card">
+        <div class="service-number"></div>
+        <h3>Structuri Metalice</h3>
+        <p class="desc">Structuri metalice sudate și asamblate la standarde ridicate, proiectate pentru durabilitate și rezistență la sarcini mari.</p>
+        <ul><li><i class="fa-solid fa-check"></i>Execuție din țeavă sau profile laminate</li><li><i class="fa-solid fa-check"></i>Tratament anticoroziv și vopsire industrială</li><li><i class="fa-solid fa-check"></i>Conformitate cu normativele în vigoare</li></ul>
+        <a href="#contact" class="service-cta">Cere detalii <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+      </div>
+      <div class="service-card">
+        <div class="service-number"></div>
+        <h3>Soluții La Comandă</h3>
+        <p class="desc">Dimensiuni personalizate conform proiectului tău. Consultanță tehnică și soluții adaptate pe teren.</p>
+        <ul><li><i class="fa-solid fa-check"></i>Dimensiuni la cerere, fără limitări standard</li><li><i class="fa-solid fa-check"></i>Deviz transparent, preț de producător</li><li><i class="fa-solid fa-check"></i>Termene de execuție ferme</li></ul>
+        <a href="#contact" class="service-cta">Cere detalii <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="aplicatii" class="section">
+  <div class="container">
+    <div class="section-header-split">
+      <div><div class="section-eyebrow"><div class="line"></div><span class="eyebrow-text">Aplicații</span></div><h2>O structură.<br><span class="accent">Nouă destinații.</span></h2></div>
+      <div><p class="section-intro">De la service-uri auto la hale industriale și terenuri sportive — halele noastre metalice se adaptează oricărei utilizări.</p></div>
+    </div>
+    <div class="apps-table-wrap" id="appsTable">
+      <div class="apps-table-header">
+        <span>Nr. / Icon</span>
+        <span>Tip Hală</span>
+        <span>Descriere</span>
+        <span></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="galerie" class="section section-bg-2">
+  <div class="container">
+    <div class="section-header-split">
+      <div><div class="section-eyebrow"><div class="line"></div><span class="eyebrow-text">Galerie Proiecte</span></div><h2>Lucrări <span class="accent">realizate</span><br>de echipa noastră.</h2></div>
+      <div><p class="section-intro">15 imagini din șantierele noastre — de la structuri brute și profile până la hale finalizate. Apasă pe orice imagine pentru a o vizualiza mărită.</p></div>
+    </div>
+    <div class="gallery-grid" id="galleryGrid"></div>
+  </div>
+</section>
+
+<section id="dimensiuni" class="section">
+  <div class="container">
+    <div class="section-header-split">
+      <div><div class="section-eyebrow"><div class="line"></div><span class="eyebrow-text">Dimensiuni & Comandă</span></div><h2>Standard sau<br><span class="accent">la comanda ta.</span></h2></div>
+      <div><p class="section-intro">Câteva dimensiuni standard de mai jos — însă executăm <strong style="color:#fff;">orice altă dimensiune</strong> la cerere, conform proiectului tău.</p></div>
+    </div>
+    <div class="dim-grid" id="dimGrid"></div>
+    <div class="custom-block">
+      <div class="custom-inner">
+        <div>
+          <div class="custom-badge"><span class="dot-pulse"></span><span class="mono">La comandă</span></div>
+          <h3>Dimensiunea ta, exact cum ai nevoie.</h3>
+          <p>Nu ai găsit dimensiunea potrivită? Executăm hale și structuri metalice în <strong>orice dimensiune la cerere</strong>, inclusiv înălțimi și deschideri speciale. Trimite-ne specificațiile și primești ofertă rapidă.</p>
+        </div>
+        <div class="custom-ctas">
+          <a href="tel:+40727483610" class="btn-primary" style="justify-content: center; padding: 16px;"><i class="fa-solid fa-phone"></i> <span class="mono">0727 483 610</span></a>
+          <a href="#contact" class="btn-secondary" style="justify-content: center;">Formular comandă <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="section">
+  <div class="container">
+    <div class="section-header-split">
+      <div><div class="section-eyebrow"><div class="line"></div><span class="eyebrow-text">Contact & Ofertă</span></div><h2>Vorbim despre<br><span class="accent">proiectul tău.</span></h2></div>
+      <div><p class="section-intro">Sună-ne direct pentru o ofertă rapidă sau trimite-ne specificațiile prin formular. Îți răspundem în cel mai scurt timp.</p></div>
+    </div>
+    <div class="contact-grid">
+      <div class="contact-info">
+        <a href="tel:+40727483610" class="big-phone-cta">
+          <div class="label">Sună direct sau complecteaza formularul de mai jos</div>
+          <div class="row"><span class="number">0727 483 610</span><i class="fa-solid fa-phone" style="font-size:22px;"></i></div>
+        </a>
+        <div class="info-item"><div class="info-icon-box"><i class="fa-solid fa-phone"></i></div><div><div class="info-label">Telefon</div><div class="info-value mono">0727 483 610</div></div></div>
+        <div class="info-item"><div class="info-icon-box"><i class="fa-solid fa-location-dot"></i></div><div><div class="info-label">Adresă</div><div class="info-value">La tine pe teren<br>România</div></div></div>
+        <div class="why-block">
+          <div class="mono">De ce GRUPMETAL?</div>
+          <ul><li>— Producător direct, preț corect</li><li>— Dimensiuni la comandă, fără limite</li><li>— Livrare & montaj cu echipă proprie</li></ul>
+        </div>
+      </div>
+      <form class="contact-form" id="contactForm">
+        <div class="form-grid">
+          <div class="form-field"><label>Nume complet <span class="req">*</span></label><input type="text" name="nume" required placeholder="Ion Popescu" /></div>
+          <div class="form-field"><label>Telefon <span class="req">*</span></label><input type="tel" name="telefon" required placeholder="07XX XXX XXX" /></div>
+          <div class="form-field"><label>Email</label><input type="email" name="email" placeholder="nume@email.ro" /></div>
+          <div class="form-field"><label>Subiect</label><input type="text" name="subiect" placeholder="Ex: hală service auto" /></div>
+          <div class="form-field full"><label>Dimensiuni dorite</label><input type="text" name="dimensiuni" placeholder="Ex: 10 × 20 m, înălțime 4,5 m" /></div>
+          <div class="form-field full"><label>Mesaj <span class="req">*</span></label><textarea name="mesaj" required placeholder="Descrie pe scurt proiectul tău — destinație, locație, termen estimat..."></textarea></div>
+        </div>
+        <div class="form-footer">
+          <p class="form-note">Prin trimiterea formularului, ești de acord să fii contactat telefonic sau prin mesaj de echipa GRUPMETAL.</p>
+          <button type="submit" class="submit-btn" id="submitBtn"><i class="fa-brands fa-whatsapp"></i> Trimite pe WhatsApp</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="logo">
+          <div class="logo-box"><img src="https://customer-assets.emergentagent.com/job_0d3d2ccf-2707-4adf-ac4f-3daeb8fe164b/artifacts/axm7qu4q_IMG_7104.jpg" alt="GRUPMETAL logo" /></div>
+          <div><div class="logo-text">GRUPMETAL</div><div class="logo-sub">Construcții Metalice</div></div>
+        </div>
+        <p>Producător de hale metalice și structuri din țeavă sau profile. Seriozitate, experiență și prețuri de producător — pentru orice proiect.</p>
+        <a href="tel:+40727483610" class="btn-primary"><i class="fa-solid fa-phone"></i> <span class="mono">0727 483 610</span></a>
+      </div>
+      <div>
+        <h4>Navigare</h4>
+        <ul>
+          <li><a href="#acasa">Acasă</a></li><li><a href="#despre">Despre noi</a></li><li><a href="#servicii">Servicii</a></li>
+          <li><a href="#aplicatii">Aplicații</a></li><li><a href="#galerie">Galerie</a></li><li><a href="#dimensiuni">Dimensiuni</a></li><li><a href="#contact">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="tel:+40727483610"><i class="fa-solid fa-phone"></i><span class="mono">0727 483 610</span></a></li>
+          <li><a><i class="fa-solid fa-location-dot"></i>La tine pe teren<br>România</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div>© <span id="year"></span> GRUPMETAL. Toate drepturile rezervate.</div>
+      <div class="right">Hale Metalice • Structuri • La Comandă</div>
+    </div>
+  </div>
+</footer>
+
+<div class="lightbox" id="lightbox">
+  <button class="lightbox-close" id="lightboxClose" aria-label="Închide"><i class="fa-solid fa-xmark"></i></button>
+  <button class="lightbox-prev" id="lightboxPrev" aria-label="Anterior"><i class="fa-solid fa-chevron-left"></i></button>
+  <img id="lightboxImg" src="" alt="Galerie" />
+  <button class="lightbox-next" id="lightboxNext" aria-label="Următor"><i class="fa-solid fa-chevron-right"></i></button>
+  <div class="lightbox-counter"><span id="lightboxCurrent">1</span> / <span id="lightboxTotal">17</span></div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const APPLICATIONS = [
+  { title: "Garaje", desc: "Soluții robuste pentru protejarea autoturismelor, rezistente la intemperii.", icon: "fa-solid fa-warehouse" },
+  { title: "Service Auto", desc: "Spații ample, deschise, ideale pentru activități mecanice și tinichigerie.", icon: "fa-solid fa-screwdriver-wrench" },
+  { title: "Spălătorii Auto", desc: "Structuri dimensionate pentru fluxuri continue și echipamente de spălare.", icon: "fa-solid fa-car-side" },
+  { title: "Depozite Cereale", desc: "Hale ventilate și spațioase pentru depozitarea produselor agricole.", icon: "fa-solid fa-wheat-awn" },
+  { title: "Grajduri / Saivane", desc: "Adăposturi pentru animale, conforme cu standardele zootehnice.", icon: "fa-solid fa-cow" },
+  { title: "Săli Evenimente", desc: "Structuri impunătoare, deschideri mari fără stâlpi intermediari.", icon: "fa-solid fa-champagne-glasses" },
+  { title: "Șoproane", desc: "Acoperiri deschise pentru utilaje, materiale și echipamente.", icon: "fa-solid fa-house-chimney" },
+  { title: "Ateliere", desc: "Spații de producție și prelucrare, cu înălțimi și deschideri optime.", icon: "fa-solid fa-hammer" },
+  { title: "Terenuri Tenis", desc: "Acoperiri sportive izolate, cu lumină naturală și ventilație bună.", icon: "fa-solid fa-table-tennis-paddle-ball" }
+];
+
+const DIMENSIONS = [
+  { size: "8 × 12", h: "4,5", area: "96 m²" },
+  { size: "10 × 15", h: "4,5", area: "150 m²" },
+  { size: "10 × 20", h: "4,5", area: "200 m²" },
+  { size: "10 × 30", h: "5", area: "300 m²" },
+  { size: "12 × 20", h: "5", area: "240 m²" },
+  { size: "12 × 30", h: "5", area: "360 m²" },
+  { size: "12 × 40", h: "5", area: "480 m²" },
+  { size: "15 × 30", h: "5", area: "450 m²" },
+  { size: "15 × 40", h: "5", area:  "600 m²" },
+];
+
+const GALLERY = [
+  { src: "https://i.postimg.cc/gjNxgw3W/0d4bfe07-5577-43d4-992b-7b28ec98c7c3.jpg", alt: "Hală metalică – etape construcție" },
+  { src: "https://i.postimg.cc/WpXtLkJL/be59a424-b06b-4259-9192-d973cf003eb8.jpg", alt: "Profile și grinzi metalice" },
+  { src: "https://customer-assets.emergentagent.com/job_0d3d2ccf-2707-4adf-ac4f-3daeb8fe164b/artifacts/q8p4zh2t_ee1f9cda-0310-40db-bac2-b34fd7c5f27c.JPG", alt: "Hală metalică finalizată" },
+  { src: "https://customer-assets.emergentagent.com/job_0d3d2ccf-2707-4adf-ac4f-3daeb8fe164b/artifacts/y2zjuw6n_39ab89d5-07f2-4053-a5f5-5688968551b5.JPG", alt: "Montaj structură metalică" },
+  { src: "https://customer-assets.emergentagent.com/job_photo-showcase-203/artifacts/yebe4ta6_5c64754d-bc48-4988-8cb4-2129ab508534.JPG", alt: "Structură metalică – vedere laterală" },
+  { src: "https://customer-assets.emergentagent.com/job_photo-showcase-203/artifacts/9emyoq90_c1183308-78f5-4a90-9f0f-1f4cd381f0fb.JPG", alt: "Schelet metalic hală – montaj" },
+  { src: "https://i.postimg.cc/L5nSMhGb/1d5d7a9c-73f4-4190-89b7-f2980869a5c0.jpg", alt: "Structură hală industrială" },
+  { src: "https://images.pexels.com/photos/31197870/pexels-photo-31197870.jpeg?auto=compress&cs=tinysrgb&w=1200", alt: "Schelet metalic" },
+  { src: "https://i.postimg.cc/ncm8Y8xP/7add86a6-33e3-4e81-94bc-1082aa3e3e64.jpg", alt: "Șopron metalic" },
+  { src: "https://i.postimg.cc/tC8xwxLg/7198af19-252e-4cb2-a53c-676d80460ebd.jpg", alt: "Spălătorie auto" },
+  { src: "https://i.postimg.cc/PJrWfn4H/a0519047-b046-4195-aa59-1356cfa00914.jpg", alt: "Depozit cereale" },
+  { src: "https://i.postimg.cc/ZK4g3WfF/9f986720-15d6-46a1-90e1-1d2c85a1fc97.jpg", alt: "Grajd / saivan" },
+  { src: "https://i.postimg.cc/T1Xst1f9/2abb26e3-2815-4ddf-857c-8e343c8464f7.jpg", alt: "Sală evenimente" },
+  { src: "https://i.postimg.cc/gjNxgw3W/0d4bfe07-5577-43d4-992b-7b28ec98c7c3.jpg", alt: "Atelier metalic" },
+  { src: "https://i.postimg.cc/bYQHQLM2/9e2cdf8d-a408-42a0-9ec6-46a21a3862c6.jpg", alt: "Teren acoperit" }
+];
+
+document.getElementById('appsTable').insertAdjacentHTML('beforeend', APPLICATIONS.map((a, i) => `
+  <div class="apps-row">
+    <div class="apps-icon-cell">
+      <span class="apps-num">${String(i+1).padStart(2,'0')}</span>
+      <div class="apps-icon"><i class="${a.icon}"></i></div>
+    </div>
+    <div class="apps-title">${a.title}</div>
+    <div class="apps-desc">${a.desc}</div>
+    <div class="apps-arrow"><i class="fa-solid fa-arrow-right"></i></div>
+  </div>`).join(''));
+
+document.getElementById('galleryGrid').innerHTML = GALLERY.map((g, i) => `
+  <div class="gallery-item${i === 0 ? ' gallery-large' : ''}" data-index="${i}">
+    <img src="${g.src}" alt="${g.alt}" loading="lazy" />
+    <span class="gallery-num">${String(i+1).padStart(2,'0')} / 17</span>
+    <div class="gallery-zoom"><i class="fa-solid fa-magnifying-glass-plus"></i></div>
+  </div>`).join('');
+
+document.getElementById('dimGrid').innerHTML = DIMENSIONS.map((d, i) => `
+  <div class="dim-card">
+    <div class="dim-top"><span class="dim-label">Model ${String(i+1).padStart(2,'0')}</span><i class="fa-solid fa-ruler"></i></div>
+    <div><span class="dim-size">${d.size}</span> <span class="dim-unit">m</span></div>
+    <div class="dim-meta"><span>H: <strong>${d.h} m</strong></span><span>•</span><span><strong>${d.area}</strong></span></div>
+    <div class="dim-line"></div>
+  </div>`).join('');
+
+const lightbox = document.getElementById('lightbox');
+const lightboxImg = document.getElementById('lightboxImg');
+const lightboxCurrent = document.getElementById('lightboxCurrent');
+const lightboxTotal = document.getElementById('lightboxTotal');
+let currentIndex = 0;
+lightboxTotal.textContent = GALLERY.length;
+
+function openLightbox(i) {
+  currentIndex = i;
+  lightboxImg.src = GALLERY[i].src;
+  lightboxImg.alt = GALLERY[i].alt;
+  lightboxCurrent.textContent = i + 1;
+  lightbox.classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closeLightbox() { lightbox.classList.remove('open'); document.body.style.overflow = ''; }
+function nextImg() { currentIndex = (currentIndex + 1) % GALLERY.length; lightboxImg.src = GALLERY[currentIndex].src; lightboxCurrent.textContent = currentIndex + 1; }
+function prevImg() { currentIndex = (currentIndex - 1 + GALLERY.length) % GALLERY.length; lightboxImg.src = GALLERY[currentIndex].src; lightboxCurrent.textContent = currentIndex + 1; }
+
+document.querySelectorAll('.gallery-item').forEach(item => { item.addEventListener('click', () => openLightbox(parseInt(item.dataset.index))); });
+document.getElementById('lightboxClose').addEventListener('click', closeLightbox);
+document.getElementById('lightboxNext').addEventListener('click', nextImg);
+document.getElementById('lightboxPrev').addEventListener('click', prevImg);
+lightbox.addEventListener('click', (e) => { if (e.target === lightbox) closeLightbox(); });
+document.addEventListener('keydown', (e) => {
+  if (!lightbox.classList.contains('open')) return;
+  if (e.key === 'Escape') closeLightbox();
+  if (e.key === 'ArrowRight') nextImg();
+  if (e.key === 'ArrowLeft') prevImg();
+});
+
+const nav = document.getElementById('nav');
+window.addEventListener('scroll', () => { if (window.scrollY > 24) nav.classList.add('scrolled'); else nav.classList.remove('scrolled'); });
+
+const hamburger = document.getElementById('hamburger');
+const mobileMenu = document.getElementById('mobileMenu');
+hamburger.addEventListener('click', () => mobileMenu.classList.toggle('open'));
+mobileMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => mobileMenu.classList.remove('open')));
+
+function showToast(msg, type) {
+  const t = document.getElementById('toast');
+  t.className = 'toast show ' + type;
+  t.innerHTML = `<i class="fa-solid fa-${type==='success'?'circle-check':'circle-exclamation'}"></i> ${msg}`;
+  setTimeout(() => t.className = 'toast', 4000);
+}
+
+document.getElementById('contactForm').addEventListener('submit', (e) => {
+  e.preventDefault();
+  const f = e.target;
+  const data = {
+    nume: f.nume.value.trim(), telefon: f.telefon.value.trim(), email: f.email.value.trim(),
+    subiect: f.subiect.value.trim(), dimensiuni: f.dimensiuni.value.trim(), mesaj: f.mesaj.value.trim()
+  };
+  if (!data.nume || !data.telefon || !data.mesaj) { showToast('Completează câmpurile obligatorii.', 'error'); return; }
+
+  // Numărul de telefon în format internațional (fără + și fără spații) pentru WhatsApp
+  const phoneNumber = '40727483610';
+
+  // Construim mesajul pre-completat
+  const message =
+`*Cerere ofertă GRUPMETAL*
+
+*Nume:* ${data.nume}
+*Telefon:* ${data.telefon}
+*Email:* ${data.email || '-'}
+*Subiect:* ${data.subiect || '-'}
+*Dimensiuni:* ${data.dimensiuni || '-'}
+
+*Mesaj:*
+${data.mesaj}`;
+
+  const whatsappUrl = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(message)}`;
+  window.open(whatsappUrl, '_blank');
+  showToast('Mulțumim! Se deschide WhatsApp cu mesajul pre-completat.', 'success');
+  f.reset();
+});
+
+document.getElementById('year').textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
