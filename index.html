@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="ro">
 <head>
@@ -285,11 +284,11 @@ img { display: block; max-width: 100%; }
     <nav class="nav-links">
       <a href="#acasa">Acasă</a>
       <a href="#despre">Despre noi</a>
+      <a href="#contact">Contact</a>
       <a href="#servicii">Servicii</a>
       <a href="#aplicatii">Aplicații</a>
       <a href="#galerie">Galerie</a>
       <a href="#dimensiuni">Dimensiuni</a>
-      <a href="#contact">Contact</a>
     </nav>
     <div style="display: flex; gap: 12px; align-items: center;">
       <a href="tel:+40727483610" class="btn-primary"><i class="fa-solid fa-phone"></i><span class="mono">0727 483 610</span></a>
@@ -299,11 +298,11 @@ img { display: block; max-width: 100%; }
   <div class="mobile-menu" id="mobileMenu">
     <a href="#acasa">Acasă</a>
     <a href="#despre">Despre noi</a>
+    <a href="#contact">Contact</a>
     <a href="#servicii">Servicii</a>
     <a href="#aplicatii">Aplicații</a>
     <a href="#galerie">Galerie</a>
     <a href="#dimensiuni">Dimensiuni</a>
-    <a href="#contact">Contact</a>
     <a href="tel:+40727483610" class="btn-primary"><i class="fa-solid fa-phone"></i> 0727 483 610</a>
   </div>
 </header>
@@ -367,6 +366,43 @@ img { display: block; max-width: 100%; }
           <div class="tag"><i class="fa-solid fa-circle-check"></i>Garanție oferită</div>
         </div>
       </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="section">
+  <div class="container">
+    <div class="section-header-split">
+      <div><div class="section-eyebrow"><div class="line"></div><span class="eyebrow-text">Contact & Ofertă</span></div><h2>Vorbim despre<br><span class="accent">proiectul tău.</span></h2></div>
+      <div><p class="section-intro">Sună-ne direct pentru o ofertă rapidă sau trimite-ne specificațiile prin formular. Îți răspundem în cel mai scurt timp.</p></div>
+    </div>
+    <div class="contact-grid">
+      <div class="contact-info">
+        <a href="tel:+40727483610" class="big-phone-cta">
+          <div class="label">Sună direct sau complecteaza formularul de mai jos</div>
+          <div class="row"><span class="number">0727 483 610</span><i class="fa-solid fa-phone" style="font-size:22px;"></i></div>
+        </a>
+        <div class="info-item"><div class="info-icon-box"><i class="fa-solid fa-phone"></i></div><div><div class="info-label">Telefon</div><div class="info-value mono">0727 483 610</div></div></div>
+        <div class="info-item"><div class="info-icon-box"><i class="fa-solid fa-location-dot"></i></div><div><div class="info-label">Adresă</div><div class="info-value">La tine pe teren<br>România</div></div></div>
+        <div class="why-block">
+          <div class="mono">De ce GRUPMETAL?</div>
+          <ul><li>— Producător direct, preț corect</li><li>— Dimensiuni la comandă, fără limite</li><li>— Livrare & montaj cu echipă proprie</li></ul>
+        </div>
+      </div>
+      <form class="contact-form" id="contactForm">
+        <div class="form-grid">
+          <div class="form-field"><label>Nume complet <span class="req">*</span></label><input type="text" name="nume" required placeholder="Ion Popescu" /></div>
+          <div class="form-field"><label>Telefon <span class="req">*</span></label><input type="tel" name="telefon" required placeholder="07XX XXX XXX" /></div>
+          <div class="form-field"><label>Email</label><input type="email" name="email" placeholder="nume@email.ro" /></div>
+          <div class="form-field"><label>Subiect</label><input type="text" name="subiect" placeholder="Ex: hală service auto" /></div>
+          <div class="form-field full"><label>Dimensiuni dorite</label><input type="text" name="dimensiuni" placeholder="Ex: 10 × 20 m, înălțime 4,5 m" /></div>
+          <div class="form-field full"><label>Mesaj <span class="req">*</span></label><textarea name="mesaj" required placeholder="Descrie pe scurt proiectul tău — destinație, locație, termen estimat..."></textarea></div>
+        </div>
+        <div class="form-footer">
+          <p class="form-note">Prin trimiterea formularului, ești de acord să fii contactat telefonic sau prin mesaj de echipa GRUPMETAL.</p>
+          <button type="submit" class="submit-btn" id="submitBtn"><i class="fa-brands fa-whatsapp"></i> Trimite pe WhatsApp</button>
+        </div>
+      </form>
     </div>
   </div>
 </section>
@@ -453,43 +489,6 @@ img { display: block; max-width: 100%; }
   </div>
 </section>
 
-<section id="contact" class="section">
-  <div class="container">
-    <div class="section-header-split">
-      <div><div class="section-eyebrow"><div class="line"></div><span class="eyebrow-text">Contact & Ofertă</span></div><h2>Vorbim despre<br><span class="accent">proiectul tău.</span></h2></div>
-      <div><p class="section-intro">Sună-ne direct pentru o ofertă rapidă sau trimite-ne specificațiile prin formular. Îți răspundem în cel mai scurt timp.</p></div>
-    </div>
-    <div class="contact-grid">
-      <div class="contact-info">
-        <a href="tel:+40727483610" class="big-phone-cta">
-          <div class="label">Sună direct sau complecteaza formularul de mai jos</div>
-          <div class="row"><span class="number">0727 483 610</span><i class="fa-solid fa-phone" style="font-size:22px;"></i></div>
-        </a>
-        <div class="info-item"><div class="info-icon-box"><i class="fa-solid fa-phone"></i></div><div><div class="info-label">Telefon</div><div class="info-value mono">0727 483 610</div></div></div>
-        <div class="info-item"><div class="info-icon-box"><i class="fa-solid fa-location-dot"></i></div><div><div class="info-label">Adresă</div><div class="info-value">La tine pe teren<br>România</div></div></div>
-        <div class="why-block">
-          <div class="mono">De ce GRUPMETAL?</div>
-          <ul><li>— Producător direct, preț corect</li><li>— Dimensiuni la comandă, fără limite</li><li>— Livrare & montaj cu echipă proprie</li></ul>
-        </div>
-      </div>
-      <form class="contact-form" id="contactForm">
-        <div class="form-grid">
-          <div class="form-field"><label>Nume complet <span class="req">*</span></label><input type="text" name="nume" required placeholder="Ion Popescu" /></div>
-          <div class="form-field"><label>Telefon <span class="req">*</span></label><input type="tel" name="telefon" required placeholder="07XX XXX XXX" /></div>
-          <div class="form-field"><label>Email</label><input type="email" name="email" placeholder="nume@email.ro" /></div>
-          <div class="form-field"><label>Subiect</label><input type="text" name="subiect" placeholder="Ex: hală service auto" /></div>
-          <div class="form-field full"><label>Dimensiuni dorite</label><input type="text" name="dimensiuni" placeholder="Ex: 10 × 20 m, înălțime 4,5 m" /></div>
-          <div class="form-field full"><label>Mesaj <span class="req">*</span></label><textarea name="mesaj" required placeholder="Descrie pe scurt proiectul tău — destinație, locație, termen estimat..."></textarea></div>
-        </div>
-        <div class="form-footer">
-          <p class="form-note">Prin trimiterea formularului, ești de acord să fii contactat telefonic sau prin mesaj de echipa GRUPMETAL.</p>
-          <button type="submit" class="submit-btn" id="submitBtn"><i class="fa-brands fa-whatsapp"></i> Trimite pe WhatsApp</button>
-        </div>
-      </form>
-    </div>
-  </div>
-</section>
-
 <footer class="footer">
   <div class="container">
     <div class="footer-grid">
@@ -504,8 +503,8 @@ img { display: block; max-width: 100%; }
       <div>
         <h4>Navigare</h4>
         <ul>
-          <li><a href="#acasa">Acasă</a></li><li><a href="#despre">Despre noi</a></li><li><a href="#servicii">Servicii</a></li>
-          <li><a href="#aplicatii">Aplicații</a></li><li><a href="#galerie">Galerie</a></li><li><a href="#dimensiuni">Dimensiuni</a></li><li><a href="#contact">Contact</a></li>
+          <li><a href="#acasa">Acasă</a></li><li><a href="#despre">Despre noi</a></li><li><a href="#contact">Contact</a></li><li><a href="#servicii">Servicii</a></li>
+          <li><a href="#aplicatii">Aplicații</a></li><li><a href="#galerie">Galerie</a></li><li><a href="#dimensiuni">Dimensiuni</a></li>
         </ul>
       </div>
       <div>
